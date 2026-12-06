@@ -1,0 +1,15 @@
+# Entorno virtual y caché de Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Generados al ejecutar (se regeneran con entrenar.py y ejecutar.py)
+modelos/
+reportes/dataset_ventanas.csv
+reportes/alertas.jsonl
+
+# Capturas y datasets: pesados, y AWID3 tiene sus propias condiciones de uso
+*.pcap
+*.pcapng
+datos/
