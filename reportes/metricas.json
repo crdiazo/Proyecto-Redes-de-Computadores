@@ -1,0 +1,102 @@
+{
+  "deauth": {
+    "modelo_random_forest": {
+      "precision": 1.0,
+      "recall": 0.9744,
+      "f1": 0.987,
+      "fpr": 0.0,
+      "confusion": {
+        "tn": 282,
+        "fp": 0,
+        "fn": 2,
+        "tp": 76
+      },
+      "roc_auc": 0.9992
+    },
+    "linea_base_reglas": {
+      "precision": 1.0,
+      "recall": 0.641,
+      "f1": 0.7812,
+      "fpr": 0.0,
+      "confusion": {
+        "tn": 282,
+        "fp": 0,
+        "fn": 28,
+        "tp": 50
+      }
+    },
+    "importancia_caracteristicas": {
+      "bcast_ratio": 0.2512,
+      "deauth_rate": 0.1741,
+      "seq_gap": 0.1454,
+      "deauth_ratio_mgmt": 0.113,
+      "rssi_std_deauth": 0.0883,
+      "rssi_gap": 0.0858,
+      "n_targets": 0.0545,
+      "n_deauth": 0.0436,
+      "n_reason_codes": 0.0432,
+      "pmf_required": 0.0009,
+      "n_disassoc": 0.0
+    },
+    "ventanas_prueba": 360,
+    "positivas_prueba": 78
+  },
+  "frag": {
+    "modelo_random_forest": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "confusion": {
+        "tn": 341,
+        "fp": 0,
+        "fn": 0,
+        "tp": 19
+      },
+      "roc_auc": 1.0
+    },
+    "linea_base_reglas": {
+      "precision": 1.0,
+      "recall": 0.8947,
+      "f1": 0.9444,
+      "fpr": 0.0,
+      "confusion": {
+        "tn": 341,
+        "fp": 0,
+        "fn": 2,
+        "tp": 17
+      }
+    },
+    "importancia_caracteristicas": {
+      "plain_frag_ratio": 0.3529,
+      "frag_ratio": 0.1776,
+      "orphan_frags": 0.1421,
+      "mixed_prot_groups": 0.1195,
+      "n_frag": 0.1099,
+      "amsdu_on_4addr": 0.0768,
+      "n_4addr": 0.0128,
+      "amsdu_ratio": 0.0041,
+      "n_amsdu": 0.0031,
+      "n_data": 0.0011
+    },
+    "ventanas_prueba": 360,
+    "positivas_prueba": 19
+  },
+  "anomalia_isolation_forest": {
+    "precision": 0.8871,
+    "recall": 0.567,
+    "f1": 0.6918,
+    "fpr": 0.0266,
+    "confusion": {
+      "tn": 256,
+      "fp": 7,
+      "fn": 42,
+      "tp": 55
+    }
+  },
+  "resumen_dataset": {
+    "normal": 944,
+    "deauth": 176,
+    "frag": 80
+  }
+}

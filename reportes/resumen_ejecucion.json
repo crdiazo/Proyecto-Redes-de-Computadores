@@ -1,0 +1,74 @@
+{
+  "mensajes_por_topico": {
+    "tramas": 8302,
+    "caracteristicas": 201,
+    "detecciones": 402,
+    "riesgo": 45
+  },
+  "ventanas_analizadas": 200,
+  "alertas_emitidas": 9,
+  "latencia_ms": {
+    "mediana": 198.35,
+    "p95": 241.94
+  },
+  "por_escenario": [
+    {
+      "escenario": "E1",
+      "ventanas": 40,
+      "ventanas_ataque": 0,
+      "detectadas": 0,
+      "falsas_alarmas": 0,
+      "avisos_bajos_en_normal": 1,
+      "niveles": {
+        "bajo": 1
+      }
+    },
+    {
+      "escenario": "E2",
+      "ventanas": 40,
+      "ventanas_ataque": 10,
+      "detectadas": 10,
+      "falsas_alarmas": 0,
+      "avisos_bajos_en_normal": 0,
+      "niveles": {
+        "critico": 7,
+        "alto": 3
+      }
+    },
+    {
+      "escenario": "E3",
+      "ventanas": 40,
+      "ventanas_ataque": 10,
+      "detectadas": 10,
+      "falsas_alarmas": 0,
+      "avisos_bajos_en_normal": 0,
+      "niveles": {
+        "bajo": 10
+      }
+    },
+    {
+      "escenario": "E4",
+      "ventanas": 40,
+      "ventanas_ataque": 10,
+      "detectadas": 10,
+      "falsas_alarmas": 0,
+      "avisos_bajos_en_normal": 0,
+      "niveles": {
+        "critico": 9,
+        "alto": 1
+      }
+    },
+    {
+      "escenario": "E5",
+      "ventanas": 40,
+      "ventanas_ataque": 13,
+      "detectadas": 13,
+      "falsas_alarmas": 0,
+      "avisos_bajos_en_normal": 0,
+      "niveles": {
+        "critico": 8,
+        "alto": 5
+      }
+    }
+  ]
+}
