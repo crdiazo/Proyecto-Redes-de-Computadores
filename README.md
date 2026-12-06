@@ -55,29 +55,42 @@ En otra terminal, para ver el panel: `streamlit run panel.py`.
 python entrenar.py --awid3 datos/Deauth.csv datos/Disas.csv --filas 500000
 ```
 
-### 4. Laboratorio virtual y capturas propias
+### 4. Laboratorio virtual y capturas propias (máquina virtual Linux, no WSL)
+
+WSL normalmente no incluye el módulo `mac80211_hwsim`; usa una máquina virtual Ubuntu.
 
 ```bash
 sudo ./laboratorio/laboratorio.sh iniciar sin_pmf      # o con_pmf para el escenario E3
-sudo ./laboratorio/laboratorio.sh capturar lab_e1_e2.pcapng
+sudo ./laboratorio/laboratorio.sh estado               # clientes conectados y enlace mesh ESTAB
+sudo ./laboratorio/laboratorio.sh trafico              # tráfico normal en segundo plano (ping)
+sudo ./laboratorio/laboratorio.sh capturar lab_e1.pcapng
 sudo ./laboratorio/laboratorio.sh detener
 ```
 
-* Genera tráfico normal con `ping`/`iperf3` entre las interfaces.
+* Cada cliente y nodo mesh vive en su propio espacio de red (*network namespace*); así el
+  tráfico entre ellos viaja de verdad por las radios simuladas y aparece en `hwsim0`.
+* Limitaciones del entorno virtual: todas las radios reportan el mismo RSSI (−30 dBm) y las
+  balizas llevan número de secuencia 0, por lo que las características basadas en RSSI y en
+  secuencia no aportan información aquí. El laboratorio valida la arquitectura, no reemplaza
+  las pruebas con radios reales.
 * El tráfico de ataque (E2–E5) se genera **solo dentro de este laboratorio aislado**, con las
   herramientas que autorice el docente. Este repositorio no incluye código de ataque.
 * Anota inicio y fin de cada escenario (`date +%s.%N`) en un CSV como `laboratorio/intervalos_ejemplo.csv`.
 
 ```bash
-python entrenar.py --awid3 datos/Deauth.csv --pcap lab_e1_e2.pcapng --etiquetas intervalos.csv
-python ejecutar.py --pcap lab_e1_e2.pcapng --etiquetas intervalos.csv
+python entrenar.py --awid3 datos/Deauth.csv --pcap lab_e1.pcapng --etiquetas intervalos.csv
+python ejecutar.py --pcap lab_e1.pcapng --etiquetas intervalos.csv
 ```
 
 ### 5. Monitoreo en vivo (demo)
 
 ```bash
 sudo .venv/bin/python ejecutar.py --interfaz hwsim0
+sudo chown -R $USER reportes/     # después: los reportes quedaron a nombre de root
 ```
+
+En vivo, cada trama se procesa apenas llega. **Ctrl+C** detiene el Sensor de forma ordenada:
+los demás agentes terminan lo pendiente y se imprime el resumen.
 
 ## Los seis agentes
 
