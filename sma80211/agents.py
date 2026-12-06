@@ -1,4 +1,4 @@
-"""Sistema multiagente (fase 6 de CRISP-DM).
+r"""Sistema multiagente (fase 6 de CRISP-DM).
 
 Seis agentes asíncronos que se comunican por mensajes a través de un bus de
 publicación/suscripción (tópicos):
