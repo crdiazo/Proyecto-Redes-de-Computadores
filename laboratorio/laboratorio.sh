@@ -22,6 +22,7 @@ iniciar() {
   wpa_supplicant -B -i wlan2 -c "$DIR/cliente.conf"
 
   for i in 3 4; do                            # wlan3, wlan4 = nodos mesh
+    ip link set "wlan$i" down                 # no se puede cambiar el modo con la interfaz activa
     iw dev "wlan$i" set type mp
     wpa_supplicant -B -i "wlan$i" -c "$DIR/mesh.conf"
   done
