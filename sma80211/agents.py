@@ -78,13 +78,27 @@ class SensorAgent(Agent):
     """Recibe tramas de una fuente (pcap, interfaz en modo monitor, CSV) y las publica."""
     name = "Sensor"
 
-    def __init__(self, bus: Bus, source: Iterable[dict], speed: float = 0.0, batch: int = 200):
+    def __init__(self, bus: Bus, source: Iterable[dict], speed: float = 0.0, batch: int = 200,
+                 live: bool = False):
         super().__init__(bus)
-        self.source, self.speed, self.batch = source, speed, batch
+        self.source, self.speed, self.batch, self.live = source, speed, batch, live
+        self.stopping = False
+
+    def request_stop(self):
+        """Cierre ordenado (Ctrl+C): deja de leer y deja que los demás terminen lo pendiente."""
+        if not self.stopping:
+            print("\nDeteniendo el Sensor; los demás agentes terminan lo pendiente...", flush=True)
+        self.stopping = True
 
     async def run(self):
+        it = iter(self.source)
         buf, t_prev = [], None
-        for frame in self.source:
+        while not self.stopping:
+            # En vivo, leer de tshark bloquea hasta que llega una trama: se hace en un
+            # hilo aparte para que los demás agentes sigan trabajando mientras tanto.
+            frame = await asyncio.to_thread(next, it, None) if self.live else next(it, None)
+            if frame is None:
+                break
             if self.speed > 0 and t_prev is not None:  # reproducción a velocidad real o acelerada
                 await asyncio.sleep(max(frame["ts"] - t_prev, 0) / self.speed)
             t_prev = frame["ts"]

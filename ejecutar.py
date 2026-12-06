@@ -3,12 +3,13 @@
 Ejemplos:
   python ejecutar.py --sintetico --velocidad 20           # demo sin hardware (20x tiempo real)
   python ejecutar.py --pcap captura_lab.pcapng            # analizar una captura
-  sudo python ejecutar.py --interfaz wlan0mon             # monitoreo pasivo en vivo
+  sudo .venv/bin/python ejecutar.py --interfaz hwsim0     # monitoreo pasivo en vivo (Ctrl+C para terminar)
   python ejecutar.py --awid3 datos/AWID3_deauth.csv       # reproducir el dataset
 """
 import argparse
 import asyncio
 import json
+import signal
 import statistics
 
 import joblib
@@ -34,7 +35,7 @@ def build_source(args):
     return df.to_dict("records")
 
 
-async def run_system(source, bundle, alerts_path, speed, verbose=True):
+async def run_system(source, bundle, alerts_path, speed, verbose=True, live=False):
     bus = Bus()
     feats = bundle["features"]
     extractor = ExtractorAgent(bus)
@@ -42,7 +43,12 @@ async def run_system(source, bundle, alerts_path, speed, verbose=True):
     det_frag = DetectorAgent(bus, "Detector Frag", "frag", bundle["frag"], feats["frag"])
     risk = RiskAgent(bus, bundle.get("iforest"))
     response = ResponseAgent(bus, alerts_path, verbose=verbose)
-    sensor = SensorAgent(bus, source, speed=speed)  # se crea al final: los demás ya escuchan
+    # En vivo cada trama se envía de inmediato; con archivos se envían en lotes (más rápido)
+    sensor = SensorAgent(bus, source, speed=speed, batch=1 if live else 200, live=live)
+    try:  # Ctrl+C = cierre ordenado: se procesa lo pendiente y se imprime el resumen
+        asyncio.get_running_loop().add_signal_handler(signal.SIGINT, sensor.request_stop)
+    except (NotImplementedError, RuntimeError):
+        pass
     await asyncio.gather(*(a.run() for a in (sensor, extractor, det_deauth, det_frag, risk, response)))
     return bus, risk, response
 
@@ -92,7 +98,8 @@ def main():
 
     bundle = joblib.load(args.modelo)
     bus, risk, response = asyncio.run(run_system(build_source(args), bundle, args.alertas,
-                                                 args.velocidad, not args.silencioso))
+                                                 args.velocidad, not args.silencioso,
+                                                 live=bool(args.interfaz)))
     summary = summarize(risk, response, bus)
     with open("reportes/resumen_ejecucion.json", "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2, ensure_ascii=False)
